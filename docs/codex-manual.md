@@ -61437,10 +61437,6 @@ The original GPT remains usable until retirement. At retirement, custom GPTs sto
 
 Owners should maintain the plugin going forward. See [What happens to the original GPT?](#what-happens-to-the-original-gpt).
 
-### Can we still migrate a GPT after retirement?
-
-Yes. You will still be able to migrate a GPT after retirement, although the GPT itself will no longer run.
-
 ### Which admin controls apply after migration?
 
 Migrated plugins follow the workspace’s [plugin permissions](https://help.openai.com/en/articles/20001256-plugins-in-chatgpt-and-codex). Admins can control who uses and shares plugins, as well as who publishes them to the workspace. You can review role permissions and manage individual plugins.
