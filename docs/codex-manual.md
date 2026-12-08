@@ -9880,6 +9880,8 @@ For AWS Continuum, [collect code issues or an individual finding](https://learn.
 
 For CrowdStrike Falcon Cloud Security infrastructure-as-code scans, [import the saved JSON report into your local workbench](https://learn.chatgpt.com/docs/security/cli/reference#preview-and-save-a-local-report).
 
+For SonarQube Cloud, sign in with the Sonar CLI, then use `codex-security import sonar` with `--sonar-branch` or `--sonar-pull-request`. Follow the [SonarQube Cloud import guide](https://github.com/openai/codex-security/blob/main/docs/scanner-imports/sonar.md) to preview and save security issues from that branch or pull request.
+
 #### Reopen an import
 
 Open **My recent imports** from **Settings → Integrations** or **Findings → Import** in the workspace where you made the import. You can also reopen a private import from its row in **Scans**. The summary accounts for each row, including rejected inputs and their reasons. Open an accepted row to see its scanner ID and saved evidence, along with any assessment or published finding. Disconnecting the scanner stops new reads through that connection. You can still reopen your saved imports.
@@ -49717,6 +49719,36 @@ Tell affected users that disabling **Allow local computer access** interrupts
 running turns. Members who retain Work access can send a new message in an
 existing cloud conversation to continue without local files.
 
+### Advanced deployments
+
+Source: [Advanced deployments](https://learn.chatgpt.com/docs/enterprise/self-managed-overview.md)
+
+Codex runs on each developer's workstation. As an administrator, you choose the model endpoint, the models developers can use, and how they authenticate. Connect Codex through your organization's gateway or directly to a model provider.
+
+#### Connect through a gateway
+
+Configure the gateway address on each client. Developers can [authenticate to the gateway](https://learn.chatgpt.com/docs/enterprise/connect-to-a-gateway#choose-an-authentication-method) with native gateway OAuth, a scoped API key, or a credential helper. The gateway routes model requests to the provider you configure.
+
+Developers can [sign in with ChatGPT](https://learn.chatgpt.com/docs/enterprise/connect-to-a-gateway#sign-in-with-chatgpt-through-a-gateway) and use Codex under their workspace's policies, including [Agent Security](https://learn.chatgpt.com/docs/enterprise/agent-security#where-settings-apply) and applicable [usage limits](https://learn.chatgpt.com/docs/enterprise/usage-limits#know-when-these-controls-apply). ChatGPT sign-in through a gateway is supported only for [first-party OpenAI inference](https://learn.chatgpt.com/docs/enterprise/connect-to-a-gateway#handle-credentials-at-the-gateway). Your gateway must send model requests to `https://chatgpt.com/backend-api/codex` with the developer's ChatGPT credential.
+
+For third-party providers such as Amazon Bedrock, Azure OpenAI, or Google Cloud, configure your gateway to use the provider's API credentials.
+
+#### Connect directly to a model provider
+
+Use direct access when developers authenticate to the provider from their workstation. The client sends model requests to the provider endpoint you configure.
+
+| Provider       | Setup guide                                                                                                                                         |
+| -------------- | --------------------------------------------------------------------------------------------------------------------------------------------------- |
+| OpenAI         | [Sign in with ChatGPT](https://learn.chatgpt.com/docs/auth#sign-in-with-chatgpt) for subscription access or [use an OpenAI API key](https://learn.chatgpt.com/docs/auth#sign-in-with-an-api-key).   |
+| Amazon Bedrock | [Configure Bedrock access](https://learn.chatgpt.com/docs/amazon-bedrock). For AWS GovCloud, use the [GovCloud deployment guide](https://learn.chatgpt.com/docs/enterprise/govcloud-configuration). |
+| Azure OpenAI   | [Configure the Azure endpoint and API key](https://learn.chatgpt.com/docs/config-file/config-advanced#azure-provider-and-per-provider-tuning).                              |
+
+#### Test and roll out
+
+1. **Configure one pilot client.** Use the setup guide for your route. If the client already has the expected provider and model, go straight to verification.
+2. **Verify a model request.** Confirm the active provider and model, then send a short prompt from the pilot workstation. For Bedrock, [verify the endpoint, AWS Region, and model access](https://learn.chatgpt.com/docs/amazon-bedrock#verify-your-connection). For a gateway, [check the request record](https://learn.chatgpt.com/docs/enterprise/connect-to-a-gateway#verify-the-connection) for the expected user and model route. Test each client you plan to support.
+3. **Distribute the settings.** Apply [managed configuration](https://learn.chatgpt.com/docs/enterprise/managed-configuration) to the intended developers. For a gateway deployment, follow the [rollout guide](https://learn.chatgpt.com/docs/enterprise/roll-out-a-gateway) to distribute provider settings and verify credential handling.
+
 ### Agent Security
 
 Source: [Agent Security](https://learn.chatgpt.com/docs/enterprise/agent-security.md)
@@ -53136,7 +53168,7 @@ If authentication succeeds but the model request fails, check that your project 
 
 Source: [Connect to a gateway](https://learn.chatgpt.com/docs/enterprise/connect-to-a-gateway.md)
 
-Connect Codex to your organization's model gateway using the provider settings and authentication method your gateway team supplies. The gateway routes model requests to your backend, such as Amazon Bedrock.
+Connect Codex to your organization's model gateway using the provider settings and authentication method your gateway team supplies. Your gateway can use provider credentials to send requests to services such as Amazon Bedrock. If it sends model requests to `https://chatgpt.com/backend-api/codex` for first-party OpenAI inference, [use ChatGPT sign-in through your gateway](#sign-in-with-chatgpt-through-a-gateway) to apply your workspace's policies.
 
 For an organization-wide rollout, see [Roll out a
 gateway](https://learn.chatgpt.com/docs/enterprise/roll-out-a-gateway). For the required API behavior,
@@ -53159,7 +53191,7 @@ If the expected gateway provider and model are already active, complete any sign
 
 #### Get your gateway connection details
 
-For manual setup, confirm whether you need ChatGPT workspace sign-in, gateway authentication, or both.
+For manual setup, confirm your gateway authentication method and which service handles inference.
 
 To configure Codex yourself, get these values from your gateway team:
 
@@ -53312,8 +53344,8 @@ delivery = { kind = "cookie", name = "auth-openid" }
 delivery = { kind = "header", name = "X-Gateway-Token", scheme = "Bearer" }
 ```
 
-If your deployment also requires ChatGPT sign-in, use the cookie or a separate
-gateway header shown above. See [Enable ChatGPT sign-in](#enable-chatgpt-sign-in-recommended).
+For the [ChatGPT sign-in deployment](#sign-in-with-chatgpt-through-a-gateway),
+use the cookie or a separate gateway header shown above.
 
 A gateway that accepts only a static API key must add support for the OAuth token
 and its delivery method before you can use this flow. The gateway continues to
@@ -53376,7 +53408,7 @@ the named environment variable; keep the credential out of the configuration fil
 See the [configuration reference](https://learn.chatgpt.com/docs/config-file/config-reference) for
 `model_providers..env_http_headers`.
 
-With ChatGPT sign-in, use the custom header for the gateway key so Codex can send the user's OpenAI credential in `Authorization`.
+With ChatGPT sign-in, use the custom header for the gateway key so Codex can send the user's ChatGPT credential in `Authorization`.
 
 If the custom header is your only authentication mechanism, use
 `model_catalog_json`; remote catalog discovery won't run.
@@ -53426,14 +53458,22 @@ Renew the token and restart Codex when it expires.
 
 Use resolved absolute paths for helper executables and catalog files.
 
-#### Enable ChatGPT sign-in (recommended)
+#### Sign in with ChatGPT through a gateway
 
-If your organization uses a ChatGPT workspace, signing in gives users access to eligible features such as first-party plugins. Your workspace controls apply, and your gateway still handles model requests. [Compare feature availability](https://learn.chatgpt.com/docs/pricing#feature-availability).
+With ChatGPT sign-in, workspace controls apply and developers can use features available to their workspace, such as first-party plugins. [Compare feature availability](https://learn.chatgpt.com/docs/pricing#feature-availability).
+
+**ChatGPT sign-in is supported only for first-party OpenAI inference.** Your gateway
+must send model requests to `https://chatgpt.com/backend-api/codex` and
+[forward the developer's ChatGPT credential](#handle-credentials-at-the-gateway).
+
+ChatGPT sign-in isn't supported with third-party providers or OpenAI project
+API keys. For these setups, configure your gateway to use the provider's API
+credentials.
 
 For manual setup, update the existing `[model_providers.enterprise-gateway]` table before signing in:
 
-1. Set `requires_openai_auth = true` and keep `base_url` pointing to your gateway. Remove any `env_key`, `experimental_bearer_token`, and provider `auth` settings so Codex uses your OpenAI credential for primary authentication.
-2. Send the gateway credential separately. For [native gateway OAuth](https://learn.chatgpt.com/docs/enterprise/connect-to-a-gateway?gateway-auth=oauth#use-native-gateway-oauth) or a [gateway credential export command](https://learn.chatgpt.com/docs/enterprise/connect-to-a-gateway?gateway-auth=helper#use-an-organization-credential-helper), configure `gateway_oauth.delivery` to use the cookie or custom header your gateway accepts. For a static API key, use a [custom authentication header](https://learn.chatgpt.com/docs/enterprise/connect-to-a-gateway?gateway-auth=api-key#use-a-custom-authentication-header). Reserve `Authorization` for the OpenAI credential.
+1. Set `requires_openai_auth = true` and keep `base_url` pointing to your gateway. Remove any `env_key`, `experimental_bearer_token`, and provider `auth` settings so Codex uses your ChatGPT credential for primary authentication.
+2. Send the gateway credential separately. For [native gateway OAuth](https://learn.chatgpt.com/docs/enterprise/connect-to-a-gateway?gateway-auth=oauth#use-native-gateway-oauth) or a [gateway credential export command](https://learn.chatgpt.com/docs/enterprise/connect-to-a-gateway?gateway-auth=helper#use-an-organization-credential-helper), configure `gateway_oauth.delivery` to use the cookie or custom header your gateway accepts. For a static gateway API key, use a [custom authentication header](https://learn.chatgpt.com/docs/enterprise/connect-to-a-gateway?gateway-auth=api-key#use-a-custom-authentication-header). Reserve `Authorization` for the ChatGPT credential.
 
 Sign in to the ChatGPT workspace your administrator named. Complete the gateway sign-in if prompted, then [verify your connection](#verify-the-connection).
 
@@ -53450,12 +53490,11 @@ ChatGPT-Account-ID: <workspace ID, when available>
 Cookie: auth-openid=<gateway token>
 ```
 
-Validate the gateway credential and strip its cookie or custom header. Redact credentials and sensitive request data from logs. Choose which credential to use upstream:
+Validate the gateway credential and strip its cookie or custom header. Redact credentials and sensitive request data from logs.
 
-- **Forward the user's credential for direct OpenAI inference (recommended).** This lets OpenAI attribute usage and apply inference settings for that user. For this route, the gateway must proxy `/models` and `/responses` to `https://chatgpt.com/backend-api/codex` and forward `Authorization` and any `ChatGPT-Account-ID` header unchanged.
-- **Let the gateway authenticate to the inference provider.** Use the credentials configured on the gateway for that provider. Leave the user's OpenAI token and any `ChatGPT-Account-ID` header out of the upstream request.
+Proxy `/models` and `/responses` to `https://chatgpt.com/backend-api/codex`. Forward the user's ChatGPT credential in `Authorization` and any `ChatGPT-Account-ID` header unchanged. This lets OpenAI attribute usage and apply inference settings for that user.
 
-These diagrams show the recommended route for OpenAI inference.
+These diagrams show how the gateway handles the two credentials.
 
 #### How a gateway key works with ChatGPT sign-in
 
@@ -53509,7 +53548,7 @@ authorize access to your tools or connected systems.
 
 #### Verify the connection
 
-Use the provider ID and model alias in your administrator's handoff. The provider identifies the configured connection; the model alias identifies a model routed through that connection. ChatGPT sign-in and gateway authentication control access and may both be required.
+Use the provider ID and model alias in your administrator's handoff. The provider identifies the configured connection; the model alias identifies a model routed through that connection. For a ChatGPT sign-in deployment, verify both workspace sign-in and gateway authentication.
 
 In the CLI, use `/status` to inspect the active model and provider. In the desktop app,
 check the selected model and configuration.
@@ -54559,8 +54598,8 @@ For `manager`, the catalog recognizes the top-level field and the nested extensi
 Source: [Gateway compatibility requirements](https://learn.chatgpt.com/docs/enterprise/gateway-compatibility.md)
 
 These requirements cover the API/provider credential path through a gateway.
-For gateways that forward ChatGPT workspace requests, see [Sign in with
-ChatGPT through a gateway](https://learn.chatgpt.com/docs/enterprise/connect-to-a-gateway#enable-chatgpt-sign-in-recommended).
+For first-party OpenAI inference, see [Sign in with
+ChatGPT through a gateway](https://learn.chatgpt.com/docs/enterprise/connect-to-a-gateway#sign-in-with-chatgpt-through-a-gateway).
 
 For this path, the gateway must preserve the Responses API behavior described here:
 endpoints, streaming, continuation, tool calls, authentication, routing, and
@@ -57883,8 +57922,8 @@ for requirements, delivery, and precedence.
 Source: [Roll out a gateway](https://learn.chatgpt.com/docs/enterprise/roll-out-a-gateway.md)
 
 As the gateway administrator, configure the model routes and authorize a pilot user. Test the connection on each client you support before distributing settings to developers. Use native gateway OAuth, API keys, or credential helpers for gateway
-authentication. To combine gateway authentication with ChatGPT workspace sign-in, see
-[Sign in with ChatGPT through a gateway](https://learn.chatgpt.com/docs/enterprise/connect-to-a-gateway#enable-chatgpt-sign-in-recommended).
+authentication. For first-party OpenAI inference, see
+[Sign in with ChatGPT through a gateway](https://learn.chatgpt.com/docs/enterprise/connect-to-a-gateway#sign-in-with-chatgpt-through-a-gateway).
 
 To configure Codex on your own machine with values you were given, see
 [Configure the
@@ -57897,7 +57936,7 @@ requirements](https://learn.chatgpt.com/docs/enterprise/gateway-compatibility).
 Before deploying Codex to developers, confirm that you have:
 
 - A gateway serving HTTPS at the exact base URL you will distribute.
-- An upstream provider credential held by the gateway.
+- For provider-authenticated routes, credentials the gateway can use to authenticate to the upstream service.
 - Approved Codex-facing model aliases mapped to intended upstream models.
 - A tested authentication method: native gateway OAuth, scoped gateway API keys,
   or a credential helper.
@@ -58052,9 +58091,9 @@ on the gateway.
 
 Before distributing anything, follow [Configure the provider](https://learn.chatgpt.com/docs/enterprise/connect-to-a-gateway#configure-the-provider) to configure one isolated test user with the provider block and authentication method you plan to distribute.
 
-If the gateway serves the model catalog, confirm it returns a Codex-compatible `models` array. For OpenAI inference using the user's credential, confirm the gateway forwards the required ChatGPT headers to the Codex backend.
+If the gateway serves the model catalog, confirm it returns a Codex-compatible `models` array. If developers sign in with ChatGPT, verify that the gateway sends model requests to `https://chatgpt.com/backend-api/codex` and [forwards the required headers](https://learn.chatgpt.com/docs/enterprise/connect-to-a-gateway#handle-credentials-at-the-gateway).
 
-Record the client version, operating system, provider ID, model alias, and authentication method for your pilot. Run the checks below from each CLI or desktop surface you plan to support. If you offer both gateway-only authentication and gateway authentication alongside ChatGPT sign-in, test each combination separately.
+Record the client version, operating system, provider ID, model alias, and authentication method for your pilot. Run the checks below from each CLI or desktop surface you plan to support. If you offer both provider-credential and ChatGPT sign-in deployments, test each separately.
 
 | Check                   | Action                                                                                                       | Passing evidence                                                                                                                                                       |
 | ----------------------- | ------------------------------------------------------------------------------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -58492,14 +58531,14 @@ We’re developing additional rules in Agent Security so admins can choose which
 | --------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | **Data and inference residency**                                                                                                                                      | Personal dots support data storage residency in Australia, Canada, Europe (EEA and Switzerland), India, Japan, Singapore, South Korea, the United Arab Emirates (UAE), the UK, and the US. Dots created during beta in workspaces with data residency will be migrated to the workspace’s designated region within 30 days of the GA date (November 4, 2026). |
 | Dots inference residency is supported for the US and Europe but not UAE. Inference calls made by dots adhere to your workspace’s inference residency setting, if any. |
-| **Enterprise Key Management (EKM)**                                                                                                                                   | Enterprise Key Management (EKM) is supported for eligible workspaces.                                                                                                                                                                                                                                                                                         |
+| **Enterprise Key Management (EKM)**                                                                                                                                   | Dots support EKM in eligible workspaces. Workspaces that use EKM can’t enable [**Use dot’s email**](#email-your-dot) during the preview.                                                                                                                                                                                                                      |
 | **HIPAA**                                                                                                                                                             | HIPAA supported for eligible workspaces. Confirm that your business associate agreement (BAA) and configuration cover the intended workflow.                                                                                                                                                                                                                  |
 | **Zero data retention**                                                                                                                                               | Neither dots nor Work with local computer access provides strict zero data retention.                                                                                                                                                                                                                                                                         |
 | **FedRAMP**                                                                                                                                                           | Dots are unavailable in FedRAMP workspaces.                                                                                                                                                                                                                                                                                                                   |
 
 #### Data residency and EKM
 
-Customer data at rest is stored in accordance with the workspace’s [data residency](https://help.openai.com/en/articles/9903489-data-residency-and-inference-residency-for-chatgpt) and [Enterprise Key Management (EKM)](https://help.openai.com/en/articles/20000943-openai-enterprise-key-management-ekm-overview) settings.
+Customer data at rest is stored in accordance with the workspace’s [data residency](https://help.openai.com/en/articles/9903489-data-residency-and-inference-residency-for-chatgpt) and [Enterprise Key Management (EKM)](https://help.openai.com/en/articles/20000943-openai-enterprise-key-management-ekm-overview) settings. If your workspace uses EKM, you can’t enable [**Use dot’s email**](#email-your-dot) during the preview.
 
 The same access controls that protect other OpenAI services handling customer data also apply to the running cloud computer.
 
@@ -58578,6 +58617,8 @@ When authorizing a recurring task, name the action, recipients, trigger, and sch
 - **Wallet payments.** Even when an admin enables Wallet and a member gives their dot an ongoing instruction, the member must review and approve each Wallet payment using biometrics.
 
 #### Example: Sending the same external email through three routes
+
+These routes use the owner’s email account. From [its own address](#email-your-dot), a dot can reply to people the owner included, but it can’t start a new email to them.
 
 - Suppose the owner authorizes a dot to email the approved project update to Lee at the customer every Friday, with no attachments. Compare that send with adding a new recipient. A new recipient needs fresh authorization. If company policy prohibits the recipient, even the owner’s approval cannot authorize delivery.
 
@@ -58678,11 +58719,36 @@ The cloud browser keeps its own cookies, separate from the browser on your devic
 
 #### Review messaging and audience boundaries
 
+#### Slack
+
 - **Slack identities:** During offboarding, check both the dot’s Slack identity and the owner’s Slack plugin connection. ChatGPT and enabled messaging channels reach the same dot. Their conversations are separate, but [saved notes and context](https://learn.chatgpt.com/docs/dots/tasks-and-memory#context-and-memory) can inform work across channels.
 
 - **Slack setup:** Check the workspace communication permission and any required Slack app approval. The member must then complete the setup. See [Manage dots permissions and capabilities](https://learn.chatgpt.com/docs/enterprise/dots-admin-guide) for Slack setup.
 
 - **Audience visibility:** Anyone with access to the conversation can read the dot’s posts. Use internal Slack channels for dot-assisted work. We recommend using your dot only in channels where everyone is part of your organization. That excludes Slack Connect channels shared with customers or partners. **Sharing restrictions:** As an example, if a dot can read a private HR document, posting its salary figures in a project channel would expose them to everyone who can read that channel. Before approving a post, specify what the dot may share and confirm that everyone in the channel is authorized to see it.
+
+#### Email your dot
+
+Workspaces that use Enterprise Key Management (EKM) can’t enable **Use dot’s email** during the preview. This restriction doesn’t apply to connected Gmail or Outlook accounts.
+
+In eligible workspaces, members can email a task to their dot’s own address, forward a thread or attachment, or Cc the dot on a conversation. This works without a Gmail or Outlook connection and doesn’t give the dot access to the rest of the member’s inbox.
+
+**Currently, only the owner can give a dot a task by email.** The service enforces this rule in code. Before passing a request to the model, it checks that the sender matches the owner’s ChatGPT email address and that the message passes email authentication checks. If either check fails, the message can’t start a task.
+
+When an owner replies to or forwards an email, the dot can use earlier messages in the thread and any attachments as context. To make the task clear, owners can write their request above the quoted messages.
+
+For example, an owner asks their dot to summarize a project update. Who gets the reply depends on the **To** and **Cc** fields on the owner’s message.
+
+- **Forward to the dot alone.** Only the owner gets the summary. Addresses in the forwarded thread don’t count as recipients.
+- **Cc a colleague.** The colleague sees the owner’s message and any attachments. The dot can reply to both the owner and the colleague.
+
+The service limits replies to the owner and the recipients the owner included, even if they’re outside the workspace. A reply from anyone else can’t direct the dot or expand its recipient list.
+
+The dot can email its owner first, for example to share a task update. It can’t start a new email to anyone else from its own address.
+
+For replies to anyone besides the owner, Auto-review checks the proposed message and recipients. If the message passes review and the recipients match those the owner included, the reply can go out without another prompt. Auto-review can also ask the owner to confirm or block the send.
+
+Admins can turn off email for dots in the Admin Console. Turning off Gmail or Outlook alone doesn’t disable a dot’s own email address. The [Compliance API](https://learn.chatgpt.com/docs/enterprise/compliance-api) shows email tool calls, such as reads, sends, and deletions. A send record alone doesn’t confirm delivery.
 
 #### Collect audit evidence and protect exports
 
@@ -60926,6 +60992,8 @@ Manage app installation, updates, runtime settings, remote connections, and work
 #### Advanced deployment
 
 Configure a direct cloud connection or an organization gateway, then choose which models your users can access.
+
+- [Advanced deployments](https://learn.chatgpt.com/docs/enterprise/self-managed-overview): Choose how local Codex clients authenticate and where model requests go.
 
 - [Amazon Bedrock](https://learn.chatgpt.com/docs/amazon-bedrock): Configure supported local clients to use models available through Bedrock.
 
