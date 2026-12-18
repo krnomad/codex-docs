@@ -264,7 +264,7 @@ Tools ChatGPT can use to understand, create, and take action.
 
 - [Computer use](https://learn.chatgpt.com/docs/computer-use): Let ChatGPT interact with apps through the visual interface.
 
-- [Skydive](https://learn.chatgpt.com/docs/features/skydive): Control your Mac by voice and steer ChatGPT as it works.
+- [Skydive](https://learn.chatgpt.com/docs/features/skydive): Control your Mac or Windows PC by voice and steer ChatGPT as it works.
 
 - [ChatGPT Voice](https://learn.chatgpt.com/docs/features/voice): Talk to ChatGPT or Codex in the desktop app.
 
@@ -977,6 +977,20 @@ Your dot can also email other people from its own address and read their replies
 To [set up email](https://learn.chatgpt.com/docs/dots/channels#email-your-dot), open your dot’s profile and go to **Customize** > **Contact info**. Select **Set up** next to **Email**.
 
 Available on Pro and Business, and rolling out on Plus.
+
+#### Open your dot from the Mac menu bar
+
+[Message your dot from the menu bar](https://learn.chatgpt.com/docs/dots/channels#use-your-dot-from-the-mac-menu-bar) without switching apps. For example, while you’re writing a proposal, ask your dot to check a deadline on your connected calendar. If you see the phone button, you can also start a call.
+
+On macOS 26 or later, open your primary dot’s profile in the ChatGPT desktop app and turn on **Show in menu bar** under **Customize** > **Menu bar**.
+
+#### Use your iPhone apps with your dot
+
+Ask your dot to look up a contact, turn off the lights, or set an alarm. You can also say, “Add ‘Call Jordan’ to Apple Reminders for tomorrow at 9 AM.”
+
+To [connect an app](https://learn.chatgpt.com/docs/dots/computers-and-apps#connect-apps), open your dot’s profile in ChatGPT on your iPhone. Go to **Customize** > **Plugins** and search for **Contacts**, **Reminders**, **Apple Home**, or **Alarms**. Select **Install plugin** if prompted and review the permissions.
+
+Available on Plus and Pro. Alarms require iOS 26 or later.
 
 #### December 14, 2026
 
@@ -4108,6 +4122,25 @@ to reconnect it before continuing.
 Adding a contact method doesn't grant access to your apps or computer. For
 example, messaging your dot in Slack doesn't connect your inbox.
 
+#### Use Contacts, Reminders, Apple Home, and Alarms on iPhone
+
+With ChatGPT Plus or Pro, you can ask your dot to look up a contact and remind you to call them tomorrow.
+
+1. On your iPhone, open your dot’s profile in ChatGPT and go to **Customize** > **Plugins**.
+2. Search the directory for the plugin you want. For Contacts and Reminders, choose Apple’s apps.
+3. Open the plugin and select **Install plugin** if prompted.
+
+Go back to your chat on the same iPhone and try a request below. If asked, choose what to allow.
+
+| Search for     | Try asking your dot                                          |
+| -------------- | ------------------------------------------------------------ |
+| **Contacts**   | “What’s Sam’s phone number?”                                 |
+| **Reminders**  | “Add ‘Call Jordan’ to Apple Reminders for tomorrow at 9 AM.” |
+| **Apple Home** | “Turn off the living room lights.”                           |
+| **Alarms**     | “Set an alarm for 7 AM tomorrow.”                            |
+
+Alarms require iOS 26 or later. You can manage them in the Alarms plugin settings. They won’t appear in the Clock app.
+
 ### Control your dot
 
 Source: [Control your dot](https://learn.chatgpt.com/docs/dots/controls.md)
@@ -4775,6 +4808,10 @@ If email is available, forward a thread to your dot and ask, “Can you get roll
 2. Choose a handle or review the address your workspace assigns. Check the full address (`@dotmail.com` or a workspace subdomain such as `@acme.dotmail.com`) before you select **Connect email**. You can’t change it later.
 3. From the address you use for ChatGPT, send your dot a request or reply to its welcome email. Only you can give your dot tasks by email.
 
+On eligible ChatGPT Plus, Pro, and Business accounts, your dot can receive emails and replies from other people. This capability rolls out separately from address setup, so you may not have it yet. For example, ask your dot to get an updated quote from a vendor and summarize the reply. Your dot needs your permission to contact the vendor.
+
+On Enterprise, or before your dot can receive email from other people, only your messages reach it. Forward other people’s replies to your dot and tell it what to do.
+
 For a private reply, forward the thread to your dot alone. If you include a teammate in **To** or **Cc**, your dot may reply to both of you without asking first. Workspace settings can limit who your dot can email.
 
 #### Slack
@@ -4786,6 +4823,22 @@ By default, your dot responds to you in Slack. You can instruct it to engage wit
 Tell your dot where you want different updates. For example, keep routine progress in ChatGPT and ask it to bring decisions to you in Slack.
 
 For monitoring, specify which channels to check, what to watch for, and when to notify you. Ask your dot to confirm the recurring task. Adding it to a channel doesn't establish a monitoring schedule.
+
+#### Use your dot from the Mac menu bar
+
+On macOS 26 or later, you can message your primary dot without switching apps.
+
+1. In the ChatGPT desktop app, select your primary dot’s avatar, then choose **Customize** > **Menu bar**.
+2. Turn on **Show in menu bar**.
+3. In the menu bar, select the icon shaped like your dot and type a message. To call instead, select the phone button if it’s available.
+
+Closing the panel doesn’t end the call. Reopen it from the menu bar, then select **End call**.
+
+If the menu bar is full and you can’t see your dot’s icon, switch to another app and press Command+&nbsp;.&nbsp; to open the panel at the top center of your screen.
+
+If the shortcut doesn’t work, check **Open your dot** under **Settings** > **Keyboard shortcuts** > **Dots**. The shortcut for sharing a window with your dot is separate. Change it under **Settings** > **Appshots**.
+
+If your dot disappears from the menu bar after you open Mini, turn **Show in menu bar** back on in your dot’s settings.
 
 #### Reply and share on iOS
 
@@ -22320,7 +22373,7 @@ Source: [Skydive](https://learn.chatgpt.com/docs/features/skydive.md)
 
 Skydive is a new interface for your computer that turns words into actions.
 Tell it what you want to do by speaking or typing, and watch it work across
-apps on your Mac in real time. Skydive can show text, add annotations, and
+apps in real time. Skydive can show text, add annotations, and
 draw directly on your screen.
 
 In voice mode, Skydive sees live video of your screen and hears audio from your
@@ -22329,8 +22382,8 @@ still talking.
 
 #### Access
 
-Skydive is available in the ChatGPT desktop app for Mac on macOS 26 or
-later.
+The ChatGPT desktop app supports Skydive on macOS 26 or later and on
+Windows 10 version 2004 (build 19041) or later, including Windows 11.
 
 - **ChatGPT Pro:** Default model speed is available on Pro 100, Pro 200, and
   Pro 500. Fastest is available only on Pro 500. At launch, Skydive is
@@ -22341,15 +22394,33 @@ later.
 
 #### Get started
 
-To try Skydive, update your [ChatGPT desktop app](https://learn.chatgpt.com/docs/app) for Mac to the latest version.
+Update your [ChatGPT desktop app](https://learn.chatgpt.com/docs/app) to the latest version. Select **Skydive** next to your profile in the sidebar.
 
-When macOS prompts you, allow ChatGPT to record your screen and
-control your Mac. The names of these permissions vary by macOS version.
+If the button is missing, quit and reopen the app. On Windows, you might
+not see the button until the rollout reaches your account.
 
-You can type a request without microphone access. The first time you use
-voice, allow ChatGPT to use your microphone.
+{/* prettier-ignore */}
 
-If the Skydive button is missing, quit and reopen the app.
+1. When macOS prompts you, allow ChatGPT to record your screen and control
+   your Mac. The names of these permissions vary by macOS version.
+2. Type a request or select the **microphone** to talk. Allow microphone
+   access the first time you use voice. You don’t need it to type.
+3. To stop listening, select the **waveform**.
+
+To reopen Skydive, use the keyboard shortcut shown in
+**Settings → Integrations → Skydive**.
+
+1. If prompted, select **Allow** for screen recording. If screen recording
+   is off, select **Open Windows Settings** to turn it on.
+2. Type a request or select the **microphone** to talk. Allow microphone
+   access the first time you use voice. You don’t need it to type.
+3. To stop listening, select **Stop**.
+
+To reopen Skydive, select its taskbar icon or use the shortcut shown during
+setup (by default, Ctrl+Shift+Space).
+
+Time spent listening in the background counts toward your usage, even when
+you’re silent.
 
 #### Interrupt and steer
 
@@ -22363,14 +22434,16 @@ Skydive text box again to continue typing instructions.
 
 **You’re always in control.** Move your mouse or start typing in another app
 to take over. Skydive can resume when you pause. **Stop** cancels the current
-action. Time spent listening in the background counts toward your usage, even
-when you’re silent. Select the **waveform** to stop listening. To stop
-Skydive, press **Esc** twice within one second.
+action. You can also stop Skydive by pressing Esc twice within one
+second. On Windows, do this outside the Skydive text box.
 
 #### Configuration
 
-Open **Settings → Integrations → Skydive** on your Mac.
+After setup, open **Settings → Integrations → Skydive** in the ChatGPT
+desktop app. On Windows, you can also right-click the Skydive icon on the
+taskbar and select **Settings**.
 
+- **Open Skydive.** Change the keyboard shortcut. The example below shows the Mac shortcut.
 - **Custom instructions.** Select **Edit** to add specific rules and preferences you want Skydive to respect.
 - **Mouse speed.** Choose a slower speed if you’d like more time to follow along and steer.
 
