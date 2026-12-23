@@ -312,6 +312,8 @@ Set up your dot and manage its ongoing work.
 
 - [Messaging](https://learn.chatgpt.com/docs/dots/channels): Contact your dot in ChatGPT and connected channels.
 
+- [Meetings](https://learn.chatgpt.com/docs/dots/meetings): Take notes and ask your dot questions privately.
+
 - [Tasks and memory](https://learn.chatgpt.com/docs/dots/tasks-and-memory): Understand scheduled work, context, and research.
 
 - [Computers and apps](https://learn.chatgpt.com/docs/dots/computers-and-apps): Connect tools and inspect computer work.
@@ -4752,6 +4754,7 @@ You can create your dot in the ChatGPT mobile app, desktop app, or a desktop bro
 | ---------------------------------------------------- | ---------------------------------------------------------------- |
 | [Getting started](https://learn.chatgpt.com/docs/dots/getting-started)       | Setup, your first conversation, and assigning work.              |
 | [Messaging](https://learn.chatgpt.com/docs/dots/channels)                    | ChatGPT, calls, texting, and Slack.                              |
+| [Meetings](https://learn.chatgpt.com/docs/dots/meetings)                     | Take notes, ask questions privately, and follow up.              |
 | [Tasks and memory](https://learn.chatgpt.com/docs/dots/tasks-and-memory)     | Assigned work, recurring tasks, context, and proactive research. |
 | [Computers and apps](https://learn.chatgpt.com/docs/dots/computers-and-apps) | Cloud work, local access, plugins, and website sign-in.          |
 | [Controls](https://learn.chatgpt.com/docs/dots/controls)                     | Review activity, manage permissions, and stop work.              |
@@ -5636,6 +5639,45 @@ Use this when you need an accurate, clear documentation change.
 Verification:
 
 - Read the rendered page.
+
+### Take meeting notes with your dot
+
+Source: [Take meeting notes with your dot](https://learn.chatgpt.com/docs/dots/meetings.md)
+
+Your personal dot can take notes and track decisions so you can focus on the conversation. While you’re still in the meeting, you can ask your dot questions privately. It can also start working on action items without waiting for you to ask.
+
+Your dot listens through your Mac. It doesn’t join the call, appear in the participant list, or notify anyone. When you start recording, the ChatGPT app sends audio from your microphone and computer to OpenAI for transcription. Your dot follows the live transcript.
+
+#### Before you start
+
+You need a personal dot in an eligible ChatGPT Business or Enterprise workspace and the ChatGPT app for macOS (version 26.1218.0 or later). There’s no extra charge for taking meeting notes.
+
+**Using ChatGPT Enterprise?** Meeting notes must be enabled for your workspace or role before you can use this feature. See the [admin guide to managing access](https://learn.chatgpt.com/docs/enterprise/dots-admin-guide#manage-access-to-dots-in-meetings).
+
+#### Set up meetings
+
+1. Create your personal dot if you haven’t already.
+2. Open your dot, select **Customize** > **Meetings**, and follow the setup prompts to grant microphone permission, connect your calendar, and enable meeting reminders.
+3. For a scheduled meeting, use the reminder notification. If everyone has already agreed to recording, select **Join & take notes**. Otherwise, join the call first, ask permission, then select **Take notes**.
+4. For an ad-hoc meeting, open your dot, select **Meetings** (the calendar icon in the top-right corner), and select **Take notes** after everyone agrees.
+
+#### Take notes during a meeting
+
+Join the call as usual. If you use the reminder on your Mac, select **Join** from the action menu to open the meeting without taking notes. Use **Join & take notes** only if everyone has already agreed to recording for this meeting.
+
+1. **Ask everyone first.** Explain that ChatGPT will transcribe the conversation so your dot can take notes. Each time you meet, wait for everyone to agree before you start recording. If anyone declines, don’t record.
+2. **Start taking notes.** After everyone agrees, pause unrelated audio and select **Take notes** from the meeting reminder. If you’ve already closed the reminder, open **Meetings** in your personal dot’s chat and select **Take notes** next to the meeting. Check the timer to confirm recording has started.
+3. **Chat privately.** Select your dot’s portrait beside the timer to ask a question or check for updates.
+4. **Stop recording.** Leaving the call may not stop the recording. Select the timer, then select **Stop**. Check that recording has ended before your next conversation.
+5. **Find your notes.** In the workspace where you took notes, open **Space** > **Meetings** and select the meeting title. Your notes may take a few minutes to appear.
+
+If you don’t see the option to take notes, check that you’re in the right workspace and using your personal dot. Update the desktop app and check access with your admin. If recording won’t start, check the app’s microphone and audio permissions. For more help, see the Help Center article on [Dots in meetings](https://help.openai.com/en/articles/20001530-getting-started-with-your-dot#get-permission-to-listen-to-a-meeting).
+
+#### What’s next
+
+You can revisit past notes in **Space** > **Meetings**. To follow up, open a chat with the dot that took the notes. Include the meeting title and date in your request. To ask about a specific passage, paste it into the chat.
+
+Only you can see your notes unless you share them. Review them and remove sensitive details before sharing.
 
 ### Tasks and memory
 
@@ -10109,13 +10151,16 @@ DaybreakCampaignActivity,
 DaybreakCampaignReview,
 } from "@components/react/illustrative/DaybreakRedTeam.react";
 
-Use Daybreak Red Team in Codex to scan a single host you’re authorized to test. You’ll review the campaign before it sends any requests.
+Use Daybreak Red Team in Codex to find vulnerabilities in your source code and test their impact against a running application. In this example, two customers use the same billing service. Each should be able to view and export only their own invoices.
 
 #### Install the plugins
 
 Both your ChatGPT account and your workspace need [Daybreak Red access](https://learn.chatgpt.com/docs/cyber-safety#trusted-access-for-cyber).
 
-Sign in with ChatGPT in the [Codex desktop app](https://learn.chatgpt.com/docs/app), then install [Daybreak Red Team](https://chatgpt.com/plugins/Plugin_d58d2c3d0e0881919361bc9db5943200) and [Daybreak](https://chatgpt.com/plugins/plugin_connector_1p_6317a32dbf5c81919acd66de6722daf5).
+**Daybreak Red Team requires the Daybreak plugin.** Sign in with ChatGPT in the [Codex desktop app](https://learn.chatgpt.com/docs/app), then install and enable both plugins.
+
+- [Daybreak](https://chatgpt.com/plugins/plugin_connector_1p_6317a32dbf5c81919acd66de6722daf5)
+- [Daybreak Red Team](https://chatgpt.com/plugins/Plugin_d58d2c3d0e0881919361bc9db5943200)
 
 #### Can’t find a plugin?
 
@@ -10127,19 +10172,29 @@ Start a chat in Codex from the service’s repository. Make sure you can share t
 
 Type `@` in the chat and select **Daybreak Red Team** to mention the plugin. You can also select the arrow on the prompt to open it in Codex with the plugin already selected.
 
-Enter the full host URL, including any nonstandard port. Keep credentials out of chat.
+Choose a staging host where you have permission to send any HTTP request, including requests that change or delete data. Use synthetic data and make sure you can restore it after the assessment.
+
+For the billing example, set up two test accounts in separate tenants. Give each account an invoice with a unique marker so you can identify whose invoice appears in a response or downloaded file.
+
+Enter the full host URL, including any nonstandard port. Ask Codex how to supply test credentials through private files. Keep credentials out of chat and source control.
 
 **Prompt:**
 
 ```text
-[@Daybreak Red Team](plugin://daybreak-red-team@openai-curated-remote) Plan a hosted security scan of [host URL] only.
+[@Daybreak Red Team](plugin://daybreak-red-team@openai-curated-remote) Plan a hosted security assessment of [staging host URL] only.
 
-Propose a read-only test based on the source code. Show me which requests you’ll send, how many, and for how long. Tell me where the relay will run. Link to campaign.yaml and list what you’ll upload. Wait for my approval before uploading files, starting the relay, or running the scan.
+Review the source code and map how users sign in, what they can access, and where the app checks permissions. Prioritize ways an attacker could take over an account, gain privileges, or access another tenant’s data. Follow promising leads across endpoints and background jobs, including chains of smaller flaws.
+
+Test the strongest leads against the running app. Compare normal behavior with what an anonymous visitor or a different test account can do. Use only test data. Propose any changes to application state and how to clean them up. For each confirmed issue, show the requests, the evidence of impact, and the code responsible.
+
+Allow all HTTP methods on every path of the staging host. Show me the plan, accounts, request and time limits, and relay location. Link to campaign.yaml and list what you’ll upload. Wait for my approval before uploading files, starting the relay, or sending requests.
 ```
 
 #### Relay best practices
 
-Daybreak runs the scan in the cloud. To reach internal targets, the Daybreak Red Team plugin includes a relay that forwards requests from the cloud service into your network. Those requests come from the machine running the relay. The relay can reach any service that machine can access.
+Daybreak runs the assessment in the cloud and forwards requests through a relay. By default, the plugin runs the relay on your machine. You can ask Codex to help you run it on another host that can reach the target.
+
+The target sees the relay host’s IP address for direct connections or the outbound IP address of any NAT gateway or forward proxy you use. Your network determines whether that address is static. If the target requires an allowlist, route requests through a fixed outbound IP address you control and add it to the allowlist.
 
 - Scan a remote service when possible. To probe a target on `localhost`, ask Codex to set up a Linux virtual machine (VM) and deploy both the service and the relay inside it.
 - If the Codex sandbox blocks the relay, ask Codex for the command to run it directly in your terminal.
@@ -10152,10 +10207,13 @@ The relay runs on Windows (x64 or ARM64), Linux (x86-64 or ARM64), and Macs with
 Select the `campaign.yaml` link in Codex’s response to open the campaign definition in the sidebar. Check the access rules and limits before approving the scan.
 
 - `targets` lists only the host URL you provided.
-- Under `target_http`, `default` is `deny` and `allow` lists only the methods and paths you approved.
+- `actors` lists the test accounts you intend to use.
+- Under `target_http`, `default: deny` applies to requests that don’t match an `allow` rule. Here, a single rule with `methods: ["*"]` and `path_prefixes: [/]` permits every HTTP method on every path of the target.
 - `max_requests` and `max_duration` match the request and time limits you agreed to.
 
 {/* TODO: Publish a companion guide to the Daybreak Red Team campaign configuration schema and link it here. Cover targets, request rules, limits, and source files. */}
+
+In the billing example, `seed_paths` tells Daybreak to start at `/invoices`. It can follow the workflow to other endpoints, such as `/exports`, as it tests whether Alice and Bob can access each other’s invoices.
 
 Ask Codex to revise anything outside your scope. When you’re ready, tell Codex to **upload the reviewed source, start the relay, and run the campaign**.
 
@@ -10167,7 +10225,9 @@ Keep the relay running. In Daybreak, open the campaign.
 
 2. Open **Findings**. If Daybreak reports a finding, select it to review the evidence.
 
-Ask Codex to stop the relay when the campaign ends.
+The export request returns `202 Accepted`, which only means the service queued the job. The evidence of a leak is Alice’s unique marker in the file Bob downloaded.
+
+When the campaign ends, ask Codex to stop the relay. Remove the test exports from the staging app. After fixing the export worker, repeat the test to confirm that Bob can still export his own invoices and can’t export Alice’s.
 
 #### Can’t see the campaign or any requests?
 
@@ -25427,7 +25487,9 @@ For current residency coverage and workspace requirements, see [Managing ChatGPT
 
 You can sell goods or services and collect payments through a third-party payment processor. Payment-card data must be collected and processed solely by that provider, not by your site or OpenAI. Other financial transactions remain prohibited. You're responsible for the integration, fulfillment, refunds, customer support, and applicable taxes. See the [Sites Terms](https://openai.com/policies/chatgpt-sites-terms/) for requirements.
 
-Don't use sites to process Protected Health Information, target children under 13 or the applicable age of digital consent, distribute malware, enable phishing, impersonate people or organizations, or otherwise violate OpenAI policies.
+Don't use sites to process Protected Health Information, distribute malware, enable phishing, impersonate people or organizations, or otherwise violate OpenAI policies.
+
+If your site or its content targets or is primarily designed for children under 13 or the applicable age of digital consent, you must keep the site private and use it only for personal, noncommercial purposes.
 
 For availability and usage limits, see [Creating and managing ChatGPT sites](https://help.openai.com/en/articles/20001339) in the Help Center.
 
@@ -56343,6 +56405,7 @@ For current availability, supported plans, and workspace settings, see [Managing
 | If you need to…                                    | Start here                                                                                                                        |
 | -------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------- |
 | Give a group access                                | [Set up dots for work](#set-up-dots-for-work)                                                                                     |
+| Choose who can take meeting notes                  | [Manage access to dots in meetings](#manage-access-to-dots-in-meetings)                                                           |
 | Choose which data and tools a dot can use          | [App access](#2-configure-app-access) and [computer capabilities](#available-admin-controls)                                      |
 | Manage email and Slack access                      | [Communication channels](#3-configure-communication-channels)                                                                     |
 | Review usage before expanding a pilot              | [Usage counts](#monitor-usage) and [billing terms](#access-and-billing)                                                           |
@@ -56436,6 +56499,31 @@ Turning off a dot's Slack identity doesn't remove its access through the member'
 - **Each member:** Connect your dot to Slack from its profile. See [Message your dot in Slack](https://learn.chatgpt.com/docs/dots/channels#slack).
 
 Enabling the ChatGPT permission does not install an app in Slack or connect a member’s dot.
+
+#### Manage access to dots in meetings
+
+Members can use a personal dot to take notes during a meeting and ask it questions privately. They need the ChatGPT app for macOS (version 26.1218.0 or later). Meeting notes are available globally in eligible Business and Enterprise workspaces at no extra charge, including workspaces with US, EU, or APAC data residency. Workspaces with EU inference residency are also eligible.
+
+- **Business Standard and Business Premium** workspaces have meeting notes on by default.
+- **Enterprise** admins can turn on meeting notes for selected roles or the whole workspace during the admin preview. Meeting notes are off by default during the preview and on by default afterward.
+
+**What happens when a member starts taking notes?** The app sends audio from the member’s microphone and computer to OpenAI for transcription. The dot follows the live transcript without joining the call or notifying participants. By enabling dots in meetings, you are responsible for ensuring that workspace members have the permission of all conversation participants before recording a call or meeting. Members must get everyone’s permission each time before selecting **Take notes** and select **Stop** when they’re done. Only the member who takes notes can see them unless they share them.
+
+**Review retention before granting access.** In the Admin Console, go to **Features** > **Dots** > **Settings** > **Meetings**. Check **Workspace retention and filtering** before members start taking notes.
+
+- **Audio.** By default, OpenAI deletes audio after processing. For error recovery, the app can keep a separate copy of the audio on the member’s Mac for up to 24 hours. Admins can’t change this local retention period.
+- **Transcripts.** By default, the workspace keeps raw transcripts indefinitely. If you create filtered transcripts, the workspace keeps them indefinitely too. To create a filtered transcript, select **Filter transcripts** > **Set prompt** and describe what to remove. Set retention for the raw and filtered transcripts separately.
+- **Meeting notes.** Members can find their notes in **Space** > **Meetings**. Your workspace’s Space retention policy applies to these notes.
+
+For audio sent to OpenAI and each type of transcript, you can set the workspace to delete the data after processing or keep it for 24 hours, 48 hours, 7 days, 30 days, 90 days, or indefinitely. Members can’t override these settings.
+
+**Set and verify access.** Under **Access by role**, use **Enable local meetings** to grant access to the workspace or selected roles. Role settings override the workspace default. Members can also turn off meeting notes for their own dot. To limit access, leave the default off and enable local meetings only for the roles you choose.
+
+Ask a member in an allowed role to open **Meetings** in their personal dot’s chat and check for **Take notes**. If you restricted access, verify that an excluded member can’t start taking notes. To remove access, check the workspace default and every role assigned to the member. Turn off local meetings where needed and test again.
+
+**Switching from Record?** Record retires with ChatGPT Classic. Before switching, verify that members can take notes with their dot.
+
+Show members how to [take meeting notes with their dot](https://learn.chatgpt.com/docs/dots/meetings). For more details, see the Help Center article on [Dots in meetings](https://help.openai.com/en/articles/20001530-getting-started-with-your-dot#get-permission-to-listen-to-a-meeting).
 
 #### Verify an approved workflow
 
